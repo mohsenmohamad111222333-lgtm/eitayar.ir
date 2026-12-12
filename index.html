@@ -1,0 +1,2240 @@
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ایتایار | دستیار هوشمند خرید، مقایسه و فروشگاه کوچک در ایتا</title>
+  <!-- بارگذاری فونت فارسی وزیرمتن از Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            eitaa: {
+              DEFAULT: '#F97316',
+              dark: '#EA580C',
+              light: '#FFF7ED',
+              border: '#FED7AA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#0D1117] text-slate-800 dark:text-slate-100 antialiased selection:bg-orange-500/20 selection:text-orange-600 transition-colors duration-200">
+
+  <!-- کانتینر اصلی موبایل‌فرست (max-width: 480px) -->
+  <div class="max-w-[480px] mx-auto min-h-screen bg-[#F8FAFC] dark:bg-[#131922] shadow-2xl flex flex-col relative pb-24 border-x border-slate-200/80 dark:border-slate-800/90 transition-colors duration-200">
+
+    <!-- هدر بالای برنامک -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#18202C]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3.5 py-3 flex items-center justify-between gap-2 transition-colors duration-200">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-[#FB923C] to-[#EA580C] flex items-center justify-center text-white shadow-md shadow-orange-500/25">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate">ایتایار هوشمند</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">خرید، مقایسه و فروشگاه کوچک ایتا</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- دکمه نمایش مجدد کارت خوش‌آمدگویی -->
+        <button type="button" onclick="toggleWelcomeCard(true)" title="پیام خوش‌آمدگویی و راهنما" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#222C3A] hover:bg-slate-200 dark:hover:bg-[#2B3748] text-slate-600 dark:text-slate-300 flex items-center justify-center transition active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+
+        <!-- دکمه تغییر تم روشن و مشکی -->
+        <button type="button" onclick="toggleTheme()" title="تغییر تم روشن / مشکی" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#222C3A] hover:bg-slate-200 dark:hover:bg-[#2B3748] text-slate-700 dark:text-amber-400 flex items-center justify-center transition active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+
+        <!-- نمایش جمع سبد نهایی در هدر -->
+        <button type="button" onclick="switchTab('invoice')" class="bg-eitaa-light dark:bg-orange-500/15 border border-eitaa-border dark:border-orange-500/30 px-2.5 py-1.5 rounded-xl text-left transition active:scale-95">
+          <div class="text-[9px] text-slate-500 dark:text-slate-400 font-medium leading-none mb-0.5">سبد نهایی</div>
+          <div id="header-total" class="text-[11px] font-extrabold text-eitaa-dark dark:text-orange-400 leading-none">۰ تومان</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- محتوای اصلی صفحات -->
+    <main class="flex-1 px-3.5 pt-3.5 space-y-4">
+
+      <!-- ==================================================== -->
+      <!-- کارت پیام خوش‌آمدگویی استاندارد ایتا                 -->
+      <!-- ==================================================== -->
+      <section id="welcome-card" class="bg-gradient-to-br from-orange-50 via-white to-amber-50/70 dark:from-[#1E2736] dark:via-[#1B2330] dark:to-[#161D28] rounded-2xl p-4 shadow-sm border border-eitaa-border dark:border-orange-500/35 space-y-3 relative overflow-hidden transition-all">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-orange-500/15 dark:bg-orange-500/20 text-eitaa flex items-center justify-center text-lg shrink-0">
+              👋
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">به برنامک «ایتایار» خوش آمدید!</h2>
+              <p class="text-[11px] text-eitaa-dark dark:text-orange-400 font-semibold">دستیار خرید، مقایسه چند فروشنده و فروشگاه کوچک در ایتا</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleWelcomeCard(false)" title="بستن پیام خوش‌آمدگویی" class="w-7 h-7 rounded-lg bg-slate-200/70 dark:bg-slate-700/70 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          با <strong>ایتایار</strong> بدون خروج از ایتا متن آگهی کانال‌ها را تحلیل کنید، فروشندگان مختلف یک کالا را مقایسه کنید، با یک کلیک به‌صرفه‌ترین ترکیب را بچینید، یا در بخش <strong>«فروشگاه من»</strong> ویترین کانال خودتان را بسازید.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button type="button" onclick="copyWelcomeMessage()" class="flex-1 bg-white dark:bg-[#131922] hover:bg-orange-50 dark:hover:bg-[#0D1117] text-eitaa-dark dark:text-orange-400 border border-eitaa-border dark:border-orange-500/40 text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>کپی متن خوش‌آمدگویی</span>
+          </button>
+          <button type="button" onclick="toggleWelcomeCard(false)" class="bg-eitaa hover:bg-eitaa-dark text-white text-xs font-bold py-2 px-4 rounded-xl transition active:scale-95">
+            شروع کار
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- تب ۱: افزودن کالا و تشخیص هوشمند (Smart Paste) -->
+      <!-- ========================================== -->
+      <section id="tab-add" class="tab-panel space-y-4">
+
+        <!-- کارت تشخیص خودکار از متن آگهی کانال ایتا -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-eitaa animate-pulse"></span>
+              <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">تشخیص خودکار از متن آگهی</h2>
+            </div>
+            <button type="button" onclick="fillSamplePost()" class="text-[11px] font-semibold text-eitaa dark:text-orange-400 bg-eitaa-light dark:bg-orange-500/15 hover:bg-orange-100 dark:hover:bg-orange-500/25 px-2.5 py-1.5 rounded-lg transition active:scale-95">
+              تست با متن نمونه
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            متن آگهی را از کانال‌های ایتا کپی و اینجا پیست کنید تا نام کالا، قیمت (مثلاً ۸۵۰ هزار یا ۱.۵ میلیون)، نام کانال و هزینه ارسال استخراج شود.
+          </p>
+
+          <textarea id="smart-paste-input" rows="3" placeholder="مثال: هندزفری بلوتوثی مدل Pro&#10;قیمت: ۸۵۰ هزار تومان&#10;ارسال پیشتاز ۴۵ هزار تومان&#10;@Digital_Shop" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 p-3 text-xs text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition resize-none"></textarea>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="extractFromText()" class="flex-1 bg-slate-900 dark:bg-eitaa hover:bg-slate-800 dark:hover:bg-eitaa-dark text-white text-xs font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-eitaa dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              استخراج خودکار اطلاعات
+            </button>
+            <button type="button" onclick="clearSmartPaste()" class="px-3.5 py-3 rounded-xl bg-slate-100 dark:bg-[#222C3A] hover:bg-slate-200 dark:hover:bg-[#2B3748] text-slate-600 dark:text-slate-300 text-xs font-semibold transition active:scale-95">
+              پاک کردن
+            </button>
+          </div>
+        </div>
+
+        <!-- فرم افزودن یا ویرایش دستی کالا -->
+        <form id="product-form" onsubmit="handleAddProduct(event)" class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3.5 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div>
+              <h2 id="form-title" class="text-sm font-bold text-slate-800 dark:text-slate-100">افزودن / ویرایش کالا</h2>
+              <p id="form-subtitle" class="text-[11px] text-orange-600 dark:text-orange-400 mt-0.5 hidden">در حال افزودن فروشنده جدید برای مقایسه همین کالا</p>
+            </div>
+            <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-rose-600 dark:text-rose-400 font-semibold">
+              انصراف
+            </button>
+          </div>
+
+          <input type="hidden" id="edit-product-id" value="" />
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">نام محصول <span class="text-rose-500">*</span></label>
+            <input type="text" id="prod-name" required placeholder="مثلاً: هندزفری بلوتوثی مدل Pro" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+            <p class="text-[10px] text-slate-400 dark:text-slate-400 mt-1">💡 کالاهای با نام یکسان به‌طور خودکار در یک گروه مقایسه قرار می‌گیرند.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">قیمت واحد (تومان) <span class="text-rose-500">*</span></label>
+              <input type="text" inputmode="numeric" id="prod-price" required oninput="formatCurrencyInput(this)" placeholder="مثلاً: 850,000" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition text-right" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">هزینه ارسال (تومان)</label>
+              <input type="text" inputmode="numeric" id="prod-shipping" oninput="formatCurrencyInput(this)" placeholder="۰ (رایگان)" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition text-right" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">نام فروشنده / کانال</label>
+              <input type="text" id="prod-seller" placeholder="مثلاً: @Digital_Shop" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">تعداد</label>
+              <div class="flex items-center bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 rounded-xl overflow-hidden h-[38px]">
+                <button type="button" onclick="adjustFormQty(-1)" class="w-10 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 font-bold text-base transition">-</button>
+                <input type="number" id="prod-qty" value="1" min="1" max="999" class="w-full text-center bg-transparent text-xs font-bold text-slate-800 dark:text-white focus:outline-none" />
+                <button type="button" onclick="adjustFormQty(1)" class="w-10 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 font-bold text-base transition">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">وضعیت موجودی</label>
+              <select id="prod-stock" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:border-eitaa transition">
+                <option value="available">موجود و آماده ارسال</option>
+                <option value="unavailable">ناموجود / استعلامی</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">توضیح یا رنگ کالا</label>
+              <input type="text" id="prod-note" placeholder="مثلاً: مشکی، گارانتی دار" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+            </div>
+          </div>
+
+          <button type="submit" id="submit-prod-btn" class="w-full bg-eitaa hover:bg-eitaa-dark text-white font-bold text-sm py-3.5 rounded-xl shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 transition active:scale-[0.98] mt-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>افزودن به لیست مقایسه و سبد</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- تب ۲: مقایسه، بودجه و انتخاب خودکار به‌صرفه‌ترین -->
+      <!-- ========================================== -->
+      <section id="tab-compare" class="tab-panel hidden space-y-3.5">
+
+        <!-- ماشین‌حساب هوشمند بودجه -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2.5 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">🎯</span>
+              <h2 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">ماشین‌حساب سقف بودجه خرید</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="text" inputmode="numeric" id="budget-limit-input" oninput="handleBudgetInput(this)" placeholder="سقف بودجه (تومان)" class="w-32 rounded-lg bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa text-right" />
+              <button type="button" id="clear-budget-btn" onclick="clearBudget()" title="حذف سقف بودجه" class="hidden w-6 h-6 rounded-md bg-slate-100 dark:bg-[#222C3A] text-slate-500 dark:text-slate-300 hover:text-rose-500 flex items-center justify-center text-xs transition">✕</button>
+            </div>
+          </div>
+
+          <div id="budget-progress-container" class="hidden space-y-1.5 pt-1">
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-[#11161F] rounded-full overflow-hidden">
+              <div id="budget-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="budget-status-text" class="font-semibold text-emerald-600 dark:text-emerald-400">۰٪ از بودجه مصرف شده</span>
+              <span id="budget-remaining-text" class="font-bold text-slate-700 dark:text-slate-200">باقی‌مانده: ۰ تومان</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- قابلیت جدید ۱: دکمه شاخص انتخاب خودکار به‌صرفه‌ترین گزینه‌ها -->
+        <div id="smart-optimizer-bar" class="hidden bg-gradient-to-l from-emerald-500/10 via-emerald-500/5 to-orange-500/10 dark:from-emerald-500/15 dark:via-[#18202C] dark:to-orange-500/15 rounded-2xl p-3 border border-emerald-500/30 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>✨</span>
+              <span>چینش هوشمند سبد اقتصادی</span>
+            </div>
+            <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">
+              با یک کلیک، ارزان‌ترین فروشنده موجود برای هر کالا انتخاب و گزینه‌های گران‌تر غیرفعال می‌شوند.
+            </p>
+          </div>
+          <button type="button" onclick="autoSelectCheapestOptions()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold px-3 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 flex items-center gap-1.5 transition active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>انتخاب خودکار به‌صرفه‌ترین</span>
+          </button>
+        </div>
+
+        <!-- نوار ابزار نمایش و مرتب‌سازی -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2.5 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">حالت نمایش:</span>
+            <div class="flex bg-slate-100 dark:bg-[#11161F] p-1 rounded-xl gap-1">
+              <button type="button" id="view-grouped-btn" onclick="setCompareViewMode('grouped')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-[#222C3A] text-eitaa-dark dark:text-orange-400 shadow-xs transition">
+                مقایسه فروشندگان کالا
+              </button>
+              <button type="button" id="view-flat-btn" onclick="setCompareViewMode('flat')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400 transition">
+                همه اقلام یکجا
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-eitaa" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+              </svg>
+              <span>مرتب‌سازی:</span>
+            </div>
+            <select id="sort-select" onchange="renderProducts()" class="flex-1 bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-eitaa">
+              <option value="total_asc">کمترین قیمت نهایی (واحد + ارسال)</option>
+              <option value="base_asc">کمترین قیمت پایه کالا</option>
+              <option value="newest">جدیدترین موارد اضافه‌شده</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- لیست کارت‌های مقایسه و سبد -->
+        <div id="products-list" class="space-y-3"></div>
+
+        <!-- باکس تخفیف و جمع‌بندی مالی سبد -->
+        <div id="cart-summary-box" class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 hidden transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">تخفیف سبد خرید</span>
+            <div class="flex items-center gap-1.5">
+              <select id="discount-type" onchange="updateDiscount()" class="bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
+                <option value="percent">درصدی (%)</option>
+                <option value="fixed">مبلغ ثابت (تومان)</option>
+              </select>
+              <input type="text" inputmode="numeric" id="discount-value" oninput="handleDiscountInput(this)" placeholder="۰" class="w-24 bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs font-bold text-center text-slate-900 dark:text-white focus:outline-none focus:border-eitaa" />
+            </div>
+          </div>
+
+          <div class="border-t border-dashed border-slate-200 dark:border-slate-700 pt-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span>جمع اقلام فعال در سبد (<span id="selected-count">۰</span> مورد):</span>
+              <span id="subtotal-amount" class="font-semibold text-slate-800 dark:text-slate-200">۰ تومان</span>
+            </div>
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span>مجموع هزینه ارسال:</span>
+              <span id="shipping-amount" class="font-semibold text-slate-800 dark:text-slate-200">۰ تومان</span>
+            </div>
+            <div id="discount-row" class="hidden justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span>تخفیف اعمال‌شده:</span>
+              <span id="discount-amount">۰ تومان</span>
+            </div>
+            <div class="flex justify-between items-center text-sm font-extrabold text-slate-900 dark:text-white pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span>مبلغ قابل پرداخت:</span>
+              <span id="grand-total-amount" class="text-eitaa-dark dark:text-orange-400">۰ تومان</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="switchTab('invoice')" class="w-full bg-slate-900 dark:bg-eitaa hover:bg-slate-800 dark:hover:bg-eitaa-dark text-white font-bold text-xs py-3.5 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <span>تایید سبد و صدور فاکتور چت</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- تب ۳: فاکتور، پروفایل تحویل سریع و تاریخچه     -->
+      <!-- ========================================== -->
+      <section id="tab-invoice" class="tab-panel hidden space-y-4">
+
+        <!-- قابلیت جدید ۲: پروفایل و اطلاعات تحویل سریع خریدار (جمع‌شونده با سوییچ درج خودکار) -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden transition-colors">
+          <div class="p-3.5 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-[#1D2634]">
+            <button type="button" onclick="toggleDeliveryProfileAccordion()" class="flex items-center gap-2 text-right flex-1 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-eitaa/15 text-eitaa flex items-center justify-center text-sm shrink-0">📍</span>
+              <div class="truncate">
+                <h2 class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">پروفایل و اطلاعات تحویل سریع خریدار</h2>
+                <p id="profile-summary-hint" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">ذخیره دائمی برای جلوگیری از تایپ تکراری</p>
+              </div>
+              <svg id="profile-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- سوییچ درج خودکار مشخصات تحویل در فاکتور -->
+            <label class="flex items-center gap-1.5 cursor-pointer shrink-0 bg-white dark:bg-[#11161F] px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80">
+              <input type="checkbox" id="include-delivery-toggle" onchange="toggleIncludeDelivery(this.checked)" class="w-3.5 h-3.5 accent-[#F97316] rounded cursor-pointer" />
+              <span class="text-[10px] font-bold text-slate-700 dark:text-slate-200">درج در فاکتور</span>
+            </label>
+          </div>
+
+          <div id="delivery-profile-body" class="p-3.5 pt-3 space-y-2.5 border-t border-slate-100 dark:border-slate-800">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">نام و نام خانوادگی</label>
+                <input type="text" id="buyer-name" oninput="saveBuyerAndRenderInvoice()" placeholder="مثلاً: علی رضایی" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">شماره تماس</label>
+                <input type="tel" id="buyer-phone" oninput="saveBuyerAndRenderInvoice()" placeholder="0912..." class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition text-right" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-1">آدرس پستی یا توضیح تحویل</label>
+              <input type="text" id="buyer-address" oninput="saveBuyerAndRenderInvoice()" placeholder="شهر، خیابان، پلاک، کد پستی..." class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">✓ اطلاعات به‌صورت خودکار در حافظه ذخیره می‌شود</span>
+              <button type="button" onclick="clearBuyerProfile()" class="text-[10px] font-semibold text-rose-500 hover:underline">پاک کردن پروفایل</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- یادداشت اختصاصی این سفارش -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-3.5 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-2 transition-colors">
+          <div class="flex items-center justify-between">
+            <label for="order-note" class="text-xs font-bold text-slate-800 dark:text-slate-100">📝 یادداشت سفارش برای فروشنده</label>
+            <span class="text-[10px] text-slate-400">اختیاری</span>
+          </div>
+          <textarea id="order-note" rows="2" oninput="saveBuyerAndRenderInvoice()" placeholder="مثلاً: رنگ مشکی ارسال شود، تحویل عصر..." class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition resize-none"></textarea>
+        </div>
+
+        <!-- پیش‌نمایش پیام فاکتور و انتخاب قالب -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">پیش‌نمایش فاکتور چت</h2>
+            </div>
+
+            <div class="flex bg-slate-100 dark:bg-[#11161F] p-1 rounded-xl gap-1">
+              <button type="button" id="tpl-detailed-btn" onclick="setInvoiceTemplate('detailed')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white dark:bg-[#222C3A] text-eitaa-dark dark:text-orange-400 shadow-xs transition">
+                کامل
+              </button>
+              <button type="button" id="tpl-compact-btn" onclick="setInvoiceTemplate('compact')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-500 dark:text-slate-400 transition">
+                خلاصه و سریع
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#FFF8F2] dark:bg-[#11161F] border border-eitaa-border dark:border-slate-700/90 rounded-2xl rounded-tr-sm p-3.5 relative">
+            <pre id="invoice-preview" class="whitespace-pre-wrap font-sans text-xs text-slate-800 dark:text-slate-200 leading-relaxed select-all"></pre>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="copyInvoiceText()" class="bg-eitaa hover:bg-eitaa-dark text-white font-bold text-xs py-3.5 px-3 rounded-xl shadow-md shadow-orange-500/25 flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span>کپی متن فاکتور</span>
+              </button>
+
+              <button type="button" onclick="saveCurrentInvoiceToHistory()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3.5 px-3 rounded-xl shadow-md shadow-emerald-500/20 flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                <span>ثبت در تاریخچه</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="requestClearCart()" class="w-full bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-600 dark:text-rose-400 font-semibold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>پاک کردن سبد فعلی و شروع خرید جدید</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- تاریخچه فاکتورها -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🗂️</span>
+              <div>
+                <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">تاریخچه فاکتورها</h2>
+                <p class="text-[10px] text-slate-400">آرشیو سفارش‌های ثبت‌شده در دستگاه شما</p>
+              </div>
+            </div>
+            <button type="button" id="clear-history-btn" onclick="clearAllHistory()" class="hidden text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+              پاک کردن همه
+            </button>
+          </div>
+
+          <div id="invoice-history-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- تب ۴ (جدید): حالت فروشگاه کوچک من (ویژه ادمین کانال‌ها) -->
+      <!-- ==================================================== -->
+      <section id="tab-shop" class="tab-panel hidden space-y-4">
+
+        <!-- کارت تنظیمات هویت فروشگاه / کانال ادمین -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-eitaa flex items-center justify-center text-base">🏪</span>
+              <div>
+                <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">فروشگاه کوچک من</h2>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">ویترین محصولات کانال و صدور لیست آماده انتشار در ایتا</p>
+              </div>
+            </div>
+            <button type="button" onclick="fillSampleShopProducts()" class="text-[10px] font-bold text-eitaa dark:text-orange-400 bg-eitaa-light dark:bg-orange-500/15 hover:bg-orange-100 dark:hover:bg-orange-500/25 px-2.5 py-1.5 rounded-lg transition active:scale-95">
+              افزودن محصولات نمونه
+            </button>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">نام فروشگاه یا آیدی کانال ایتا</label>
+              <input type="text" id="shop-name-input" oninput="saveShopSettings()" placeholder="مثلاً: فروشگاه کالای دیجیتال آوا (@Ava_Shop)" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">روش پرداخت / شرایط ثبت سفارش</label>
+              <textarea id="shop-payment-info" rows="2" oninput="saveShopSettings()" placeholder="مثلاً: کارت به کارت (6037-9975-...) یا لینک پرداخت | ارسال روزانه با پست پیشتاز" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- فرم افزودن / ویرایش محصول در ویترین فروشگاه -->
+        <form id="shop-product-form" onsubmit="handleSaveShopProduct(event)" class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+            <h3 id="shop-form-title" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">➕ افزودن محصول به ویترین فروشگاه</h3>
+            <button type="button" id="cancel-shop-edit-btn" onclick="resetShopProductForm()" class="hidden text-[11px] font-semibold text-rose-500">انصراف</button>
+          </div>
+
+          <input type="hidden" id="shop-edit-id" value="" />
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">نام محصول <span class="text-rose-500">*</span></label>
+            <input type="text" id="shop-prod-name" required placeholder="مثلاً: پاوربانک ۲۰۰۰۰ میلی‌آمپر فست‌شارژ" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">قیمت (تومان) <span class="text-rose-500">*</span></label>
+              <input type="text" inputmode="numeric" id="shop-prod-price" required oninput="formatCurrencyInput(this)" placeholder="1,250,000" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-2.5 py-2 text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition text-right" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">ارسال (تومان)</label>
+              <input type="text" inputmode="numeric" id="shop-prod-shipping" oninput="formatCurrencyInput(this)" placeholder="۰ (رایگان)" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-2.5 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-eitaa transition text-right" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">موجودی</label>
+              <select id="shop-prod-stock" class="w-full rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200 dark:border-slate-700/80 px-2 py-2 text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:border-eitaa transition">
+                <option value="available">موجود</option>
+                <option value="unavailable">ناموجود</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="shop-submit-btn" class="w-full bg-slate-900 dark:bg-eitaa hover:bg-slate-800 dark:hover:bg-eitaa-dark text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+            <span>ذخیره محصول در فروشگاه</span>
+          </button>
+        </form>
+
+        <!-- لیست محصولات ویترین فروشگاه + دکمه‌های انتقال به سبد و خروجی کانال -->
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-3 transition-colors">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">📦 لیست محصولات ویترین (<span id="shop-items-count">۰</span>)</h3>
+              <p class="text-[10px] text-slate-400">امکان انتقال مستقیم به سبد خرید یا ساخت پست کانال</p>
+            </div>
+            <button type="button" id="transfer-all-shop-btn" onclick="transferAllAvailableShopItemsToCart()" class="hidden text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg transition active:scale-95">
+              انتقال همه موجودها به سبد
+            </button>
+          </div>
+
+          <div id="shop-products-list" class="space-y-2.5"></div>
+
+          <!-- دکمه ساخت و کپی پست آماده انتشار در کانال ایتا -->
+          <div id="shop-broadcast-section" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+            <button type="button" onclick="generateAndCopyShopCatalog()" class="w-full bg-eitaa hover:bg-eitaa-dark text-white font-bold text-xs py-3.5 px-4 rounded-xl shadow-md shadow-orange-500/25 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+              </svg>
+              <span>ساخت لیست محصولات آماده ارسال در کانال</span>
+            </button>
+
+            <div id="shop-catalog-preview-wrap" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                <span>پیش‌نمایش پست آماده انتشار در کانال ایتا:</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">کپی شد ✓</span>
+              </div>
+              <pre id="shop-catalog-preview" class="whitespace-pre-wrap font-sans text-[11px] bg-[#FFF8F2] dark:bg-[#11161F] border border-eitaa-border dark:border-slate-700 rounded-xl p-3 text-slate-800 dark:text-slate-200 leading-relaxed select-all"></pre>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- نوار ناوبری ۴ تب پایین صفحه -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-[480px] mx-auto bg-white/95 dark:bg-[#18202C]/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-2 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-colors">
+      <button type="button" id="nav-add" onclick="switchTab('add')" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-eitaa transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] font-bold">افزودن کالا</span>
+      </button>
+
+      <button type="button" id="nav-compare" onclick="switchTab('compare')" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition relative">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span id="nav-badge" class="hidden absolute -top-1.5 -left-2.5 bg-eitaa text-white text-[9px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span class="text-[10px] font-bold">مقایسه و سبد</span>
+      </button>
+
+      <button type="button" id="nav-invoice" onclick="switchTab('invoice')" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition relative">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span id="history-badge" class="hidden absolute -top-1.5 -left-2.5 bg-emerald-600 text-white text-[9px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span class="text-[10px] font-bold">فاکتور و تاریخچه</span>
+      </button>
+
+      <button type="button" id="nav-shop" onclick="switchTab('shop')" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition relative">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h18l-1.5 9h-15L3 3zm2 9v8a1 1 0 001 1h12a1 1 0 001-1v-8" />
+          </svg>
+          <span id="shop-badge" class="hidden absolute -top-1.5 -left-2.5 bg-indigo-600 text-white text-[9px] font-extrabold min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span class="text-[10px] font-bold">فروشگاه من</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- پیام اعلان (Toast Notification) -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-slate-900 dark:bg-[#222C3A] text-white border border-slate-700/60 text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <span id="toast-icon">✅</span>
+      <span id="toast-message">عملیات انجام شد</span>
+    </div>
+  </div>
+
+  <!-- مودال تایید پاک کردن سبد -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/65 dark:bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4 text-center animate-[fadeIn_0.15s_ease-out]">
+      <div class="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">پاک کردن کل سبد؟</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">تمام کالاهای سبد فعلی حذف می‌شوند (تاریخچه فاکتورها، پروفایل تحویل و محصولات فروشگاه من حفظ می‌مانند).</p>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="confirmClearCart()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition">
+          بله، پاک شود
+        </button>
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 bg-slate-100 dark:bg-[#222C3A] hover:bg-slate-200 dark:hover:bg-[#2B3748] text-slate-700 dark:text-slate-200 text-xs font-bold py-2.5 rounded-xl transition">
+          انصراف
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- منطق جاوااسکریپت اپلیکیشن -->
+  <script>
+    const STORAGE_KEY = 'eitaa_smart_cart_v4';
+    const THEME_KEY = 'eitaa_smart_cart_theme';
+    const WELCOME_DISMISSED_KEY = 'eitaa_smart_cart_welcome_closed';
+
+    let state = {
+      products: [],
+      discount: {
+        type: 'percent',
+        value: 0
+      },
+      budgetLimit: 0,
+      compareViewMode: 'grouped', // 'grouped' | 'flat'
+      invoiceTemplate: 'detailed', // 'detailed' | 'compact'
+      buyer: {
+        name: '',
+        phone: '',
+        address: '',
+        note: '',
+        includeInInvoice: true,
+        profileExpanded: true
+      },
+      history: [],
+      shop: {
+        name: '',
+        paymentInfo: '',
+        products: []
+      }
+    };
+
+    // ==========================================
+    // مدیریت تم روشن و مشکی (Dark Mode)
+    // ==========================================
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+      } else {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+      }
+    }
+
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try { localStorage.setItem(THEME_KEY, nextTheme); } catch (e) {}
+      showToast(nextTheme === 'dark' ? 'تم مشکی ایتا فعال شد' : 'تم روشن فعال شد', nextTheme === 'dark' ? '🌙' : '☀️');
+    }
+
+    // ==========================================
+    // مدیریت پیام خوش‌آمدگویی
+    // ==========================================
+    function initWelcomeCard() {
+      try {
+        const isClosed = localStorage.getItem(WELCOME_DISMISSED_KEY) === 'true';
+        const card = document.getElementById('welcome-card');
+        if (isClosed) card.classList.add('hidden');
+        else card.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    function toggleWelcomeCard(show) {
+      const card = document.getElementById('welcome-card');
+      if (show) {
+        card.classList.remove('hidden');
+        try { localStorage.setItem(WELCOME_DISMISSED_KEY, 'false'); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        card.classList.add('hidden');
+        try { localStorage.setItem(WELCOME_DISMISSED_KEY, 'true'); } catch (e) {}
+      }
+    }
+
+    function copyWelcomeMessage() {
+      const welcomeText = [
+        `👋 *سلام! به برنامک «ایتایار» خوش آمدید*`,
+        `دستیار هوشمند خرید، مقایسه چند فروشنده و فروشگاه کوچک درون ایتا 🛒✨`,
+        ``,
+        `🔹 امکانات ایتایار:`,
+        `• استخراج خودکار نام، قیمت و هزینه ارسال از متن آگهی کانال‌ها`,
+        `• مقایسه فروشندگان مختلف یک کالا و چینش خودکار به‌صرفه‌ترین سبد`,
+        `• مدیریت بودجه، پروفایل تحویل سریع و صدور فاکتور آماده چت`,
+        `• ویترین «فروشگاه من» ویژه ادمین کانال‌های فروشگاهی`,
+        ``,
+        `همین حالا شروع کنید! 👇`
+      ].join('\n');
+
+      copyTextFallback(welcomeText, 'پیام خوش‌آمدگویی کپی شد! آماده ارسال در چت ایتا');
+    }
+
+    // ==========================================
+    // توابع کمکی عمومی و فرمت‌دهی
+    // ==========================================
+    function copyTextFallback(text, successMsg) {
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = text;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.opacity = '0';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.focus();
+      tempTextArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast(successMsg, '📋');
+        } else {
+          showToast('امکان کپی خودکار نبود؛ متن را دستی انتخاب کنید', '⚠️');
+        }
+      } catch (err) {
+        showToast('خطا در کپی کردن متن', '❌');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function toEnglishDigits(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function formatNumber(num) {
+      const n = Math.round(Number(num) || 0);
+      return n.toLocaleString('fa-IR');
+    }
+
+    function parseCleanNumber(str) {
+      const eng = toEnglishDigits(str).replace(/[^\d]/g, '');
+      return eng ? parseInt(eng, 10) : 0;
+    }
+
+    function formatCurrencyInput(input) {
+      const raw = parseCleanNumber(input.value);
+      input.value = raw > 0 ? raw.toLocaleString('en-US') : '';
+    }
+
+    function normalizeProductKey(name) {
+      return toEnglishDigits(name || '')
+        .toLowerCase()
+        .replace(/[\u200c\s\-_،,./\\()]+/g, ' ')
+        .replace(/ی/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .trim();
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            products: Array.isArray(parsed.products) ? parsed.products : [],
+            discount: parsed.discount || { type: 'percent', value: 0 },
+            budgetLimit: Number(parsed.budgetLimit) || 0,
+            compareViewMode: parsed.compareViewMode || 'grouped',
+            invoiceTemplate: parsed.invoiceTemplate || 'detailed',
+            buyer: {
+              name: parsed.buyer?.name || '',
+              phone: parsed.buyer?.phone || '',
+              address: parsed.buyer?.address || '',
+              note: parsed.buyer?.note || '',
+              includeInInvoice: parsed.buyer?.includeInInvoice !== undefined ? Boolean(parsed.buyer.includeInInvoice) : true,
+              profileExpanded: parsed.buyer?.profileExpanded !== undefined ? Boolean(parsed.buyer.profileExpanded) : true
+            },
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            shop: {
+              name: parsed.shop?.name || '',
+              paymentInfo: parsed.shop?.paymentInfo || '',
+              products: Array.isArray(parsed.shop?.products) ? parsed.shop.products : []
+            }
+          };
+        }
+      } catch (e) {
+        console.error('خطا در خواندن حافظه محلی:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('خطا در ذخیره حافظه محلی:', e);
+      }
+    }
+
+    let toastTimer;
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    }
+
+    function switchTab(tabName) {
+      ['add', 'compare', 'invoice', 'shop'].forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          navBtn.classList.remove('text-slate-400', 'dark:text-slate-500');
+          navBtn.classList.add('text-eitaa');
+        } else {
+          panel.classList.add('hidden');
+          navBtn.classList.remove('text-eitaa');
+          navBtn.classList.add('text-slate-400', 'dark:text-slate-500');
+        }
+      });
+
+      if (tabName === 'compare') renderProducts();
+      if (tabName === 'invoice') {
+        renderInvoice();
+        renderInvoiceHistory();
+      }
+      if (tabName === 'shop') {
+        renderShopProducts();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // تب ۱: تشخیص هوشمند متن آگهی و افزودن کالا
+    // ==========================================
+    function fillSamplePost() {
+      const samples = [
+        `🔥 فروش ویژه هندزفری بلوتوثی مدل Pro\n✅ کیس شارژ دیجیتال + حذف نویز فعال\n💰 قیمت: ۸۵۰ هزار تومان\n🚚 هزینه ارسال پیشتاز: ۴۵ هزار تومان\n@Digital_Kala_Shop`,
+        `هندزفری بلوتوثی مدل Pro\nقیمت همکاری این هفته: ۷۹۰,۰۰۰ تومان\nارسال پیشتاز ۶۰ هزار تومان\n@Audio_Center_IR`,
+        `⌚️ ساعت هوشمند Ultra Series 9\nقیمت ویژه: ۱.۵ میلیون تومان\nارسال رایگان به سراسر کشور\n@Smart_Watch_Store`
+      ];
+      const randomSample = samples[Math.floor(Math.random() * samples.length)];
+      document.getElementById('smart-paste-input').value = randomSample;
+      showToast('نمونه متن آگهی قرار گرفت؛ دکمه استخراج را بزنید', '✨');
+    }
+
+    function clearSmartPaste() {
+      document.getElementById('smart-paste-input').value = '';
+    }
+
+    function extractFromText() {
+      const rawText = document.getElementById('smart-paste-input').value.trim();
+      if (!rawText) {
+        showToast('ابتدا متن آگهی را در کادر بالا وارد کنید', '⚠️');
+        return;
+      }
+
+      const text = toEnglishDigits(rawText);
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+
+      let extractedName = '';
+      for (const line of lines) {
+        if (!line.startsWith('@') && !line.startsWith('#') && !line.includes('http')) {
+          extractedName = line
+            .replace(/^[🔥✅⭐️✨📌🛒🎁📣⌚️•\-]+/g, '')
+            .replace(/^(فروش ویژه|معرفی محصول|نام کالا|محصول)\s*[:：]?\s*/i, '')
+            .trim();
+          if (extractedName.length > 2) break;
+        }
+      }
+
+      let extractedSeller = '';
+      const idMatch = rawText.match(/@([a-zA-Z0-9_]+)/);
+      if (idMatch) {
+        extractedSeller = idMatch[0];
+      } else {
+        const shopLine = lines.find(l => l.includes('فروشگاه') || l.includes('کانال') || l.includes('گالری'));
+        if (shopLine && shopLine.length < 40) extractedSeller = shopLine;
+      }
+
+      let extractedShipping = 0;
+      const freeShipRegex = /(ارسال|پست|پیک)\s*(کاملا\s*)?رایگان/i;
+      if (freeShipRegex.test(text)) {
+        extractedShipping = 0;
+      } else {
+        const shipLine = lines.find(l => /(ارسال|پست|پیک)/i.test(l));
+        if (shipLine) {
+          extractedShipping = parsePriceFromLine(shipLine);
+        }
+      }
+
+      let extractedPrice = 0;
+      const priceLines = lines.filter(l => !/(ارسال|پست|پیک)/i.test(l));
+      for (const line of priceLines) {
+        if (/(قیمت|تومان|تومن|هزار|میلیون)/i.test(line)) {
+          const val = parsePriceFromLine(line);
+          if (val > 0) {
+            extractedPrice = val;
+            break;
+          }
+        }
+      }
+      if (extractedPrice === 0) {
+        for (const line of priceLines) {
+          const val = parsePriceFromLine(line);
+          if (val >= 1000) {
+            extractedPrice = val;
+            break;
+          }
+        }
+      }
+
+      if (extractedName) document.getElementById('prod-name').value = extractedName;
+      if (extractedPrice > 0) document.getElementById('prod-price').value = extractedPrice.toLocaleString('en-US');
+      document.getElementById('prod-shipping').value = extractedShipping > 0 ? extractedShipping.toLocaleString('en-US') : '';
+      if (extractedSeller) document.getElementById('prod-seller').value = extractedSeller;
+
+      showToast('اطلاعات استخراج شد؛ بررسی و ثبت کنید', '⚡');
+    }
+
+    function parsePriceFromLine(line) {
+      const clean = line.replace(/[,،]/g, '');
+      const millionMatch = clean.match(/(\d+(?:\.\d+)?)\s*میلیون/);
+      if (millionMatch) {
+        return Math.round(parseFloat(millionMatch[1]) * 1000000);
+      }
+      const thousandMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:هزار|تومن|تومان)/);
+      if (thousandMatch) {
+        const num = parseFloat(thousandMatch[1]);
+        return num < 10000 ? Math.round(num * 1000) : Math.round(num);
+      }
+      const anyNum = clean.match(/(\d{4,10})/);
+      return anyNum ? parseInt(anyNum[1], 10) : 0;
+    }
+
+    function adjustFormQty(delta) {
+      const input = document.getElementById('prod-qty');
+      const current = parseInt(input.value, 10) || 1;
+      input.value = Math.max(1, current + delta);
+    }
+
+    function addSellerForProduct(productName) {
+      resetProductForm();
+      document.getElementById('prod-name').value = productName;
+      document.getElementById('form-subtitle').classList.remove('hidden');
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      switchTab('add');
+      setTimeout(() => {
+        document.getElementById('prod-price').focus();
+      }, 200);
+      showToast(`قیمت و فروشنده جدید برای «${productName}» را وارد کنید`, '🏪');
+    }
+
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = parseCleanNumber(document.getElementById('prod-price').value);
+      const shipping = parseCleanNumber(document.getElementById('prod-shipping').value);
+      const seller = document.getElementById('prod-seller').value.trim() || 'فروشنده ایتا';
+      const qty = Math.max(1, parseInt(document.getElementById('prod-qty').value, 10) || 1);
+      const stock = document.getElementById('prod-stock').value;
+      const note = document.getElementById('prod-note').value.trim();
+
+      if (!name || price <= 0) {
+        showToast('لطفاً نام محصول و قیمت معتبر وارد کنید', '⚠️');
+        return;
+      }
+
+      if (editId) {
+        const index = state.products.findIndex(p => p.id === editId);
+        if (index !== -1) {
+          state.products[index] = {
+            ...state.products[index],
+            name,
+            price,
+            shipping,
+            seller,
+            qty,
+            stock,
+            note
+          };
+          showToast('تغییرات کالا ذخیره شد', '✅');
+        }
+      } else {
+        const normKey = normalizeProductKey(name);
+        const existingSameGroup = state.products.filter(p => normalizeProductKey(p.name) === normKey);
+
+        const newProduct = {
+          id: 'prod_' + Date.now(),
+          name,
+          price,
+          shipping,
+          seller,
+          qty,
+          stock,
+          note,
+          selected: existingSameGroup.some(p => p.selected) ? false : (stock === 'available'),
+          createdAt: Date.now()
+        };
+        state.products.unshift(newProduct);
+        showToast(
+          existingSameGroup.length > 0
+            ? 'فروشنده جدید به گروه مقایسه این کالا اضافه شد'
+            : 'کالا به لیست مقایسه و سبد اضافه شد',
+          '🛒'
+        );
+      }
+
+      saveState();
+      resetProductForm();
+      updateAllCalculations();
+      switchTab('compare');
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-product-id').value = '';
+      document.getElementById('prod-qty').value = '1';
+      document.getElementById('form-title').textContent = 'افزودن / ویرایش کالا';
+      document.getElementById('form-subtitle').classList.add('hidden');
+      document.getElementById('submit-prod-btn').innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>افزودن به لیست مقایسه و سبد</span>
+      `;
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function editProduct(id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('edit-product-id').value = p.id;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-price').value = p.price.toLocaleString('en-US');
+      document.getElementById('prod-shipping').value = p.shipping > 0 ? p.shipping.toLocaleString('en-US') : '';
+      document.getElementById('prod-seller').value = p.seller === 'فروشنده ایتا' ? '' : p.seller;
+      document.getElementById('prod-qty').value = p.qty;
+      document.getElementById('prod-stock').value = p.stock;
+      document.getElementById('prod-note').value = p.note || '';
+
+      document.getElementById('form-title').textContent = 'ویرایش مشخصات کالا';
+      document.getElementById('form-subtitle').classList.add('hidden');
+      document.getElementById('submit-prod-btn').innerHTML = `<span>ذخیره تغییرات کالا</span>`;
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      switchTab('add');
+    }
+
+    // ==========================================
+    // تب ۲: مقایسه چند فروشنده، بودجه و انتخاب خودکار به‌صرفه‌ترین
+    // ==========================================
+    function autoSelectCheapestOptions() {
+      if (state.products.length === 0) {
+        showToast('لیست مقایسه خالی است', '⚠️');
+        return;
+      }
+
+      // گروه‌بندی کالاها بر اساس نام نرمال‌شده
+      const groupsMap = new Map();
+      state.products.forEach(item => {
+        const key = normalizeProductKey(item.name);
+        if (!groupsMap.has(key)) groupsMap.set(key, []);
+        groupsMap.get(key).push(item);
+      });
+
+      let selectedCount = 0;
+
+      groupsMap.forEach(items => {
+        // ابتدا همه گزینه‌های این گروه را غیرفعال می‌کنیم
+        items.forEach(item => { item.selected = false; });
+
+        // پیدا کردن ارزان‌ترین گزینه موجود در این گروه (بر اساس قیمت واحد + هزینه ارسال)
+        const availableItems = items.filter(i => i.stock === 'available');
+        if (availableItems.length > 0) {
+          availableItems.sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+          availableItems[0].selected = true;
+          selectedCount++;
+        }
+      });
+
+      saveState();
+      renderProducts();
+      showToast(`به‌صرفه‌ترین گزینه برای ${formatNumber(selectedCount)} کالا انتخاب شد!`, '✨');
+    }
+
+    function changeQty(id, delta) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      p.qty = Math.max(1, p.qty + delta);
+      saveState();
+      renderProducts();
+    }
+
+    function toggleSelectProduct(id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      p.selected = !p.selected;
+      saveState();
+      renderProducts();
+    }
+
+    function selectExclusiveSellerInGroup(id) {
+      const target = state.products.find(item => item.id === id);
+      if (!target) return;
+      const key = normalizeProductKey(target.name);
+      state.products.forEach(item => {
+        if (normalizeProductKey(item.name) === key) {
+          item.selected = (item.id === id);
+        }
+      });
+      saveState();
+      renderProducts();
+      showToast(`فروشنده «${target.seller}» برای سبد انتخاب شد`, '✅');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(item => item.id !== id);
+      saveState();
+      renderProducts();
+      showToast('مورد از لیست حذف شد', '🗑️');
+    }
+
+    function setCompareViewMode(mode) {
+      state.compareViewMode = mode;
+      saveState();
+      updateCompareViewToggleUI();
+      renderProducts();
+    }
+
+    function updateCompareViewToggleUI() {
+      const groupedBtn = document.getElementById('view-grouped-btn');
+      const flatBtn = document.getElementById('view-flat-btn');
+      const activeClasses = ['bg-white', 'dark:bg-[#222C3A]', 'text-eitaa-dark', 'dark:text-orange-400', 'shadow-xs'];
+      const inactiveClasses = ['text-slate-500', 'dark:text-slate-400'];
+
+      if (state.compareViewMode === 'grouped') {
+        groupedBtn.classList.add(...activeClasses);
+        groupedBtn.classList.remove(...inactiveClasses);
+        flatBtn.classList.remove(...activeClasses);
+        flatBtn.classList.add(...inactiveClasses);
+      } else {
+        flatBtn.classList.add(...activeClasses);
+        flatBtn.classList.remove(...inactiveClasses);
+        groupedBtn.classList.remove(...activeClasses);
+        groupedBtn.classList.add(...inactiveClasses);
+      }
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('products-list');
+      const summaryBox = document.getElementById('cart-summary-box');
+      const optimizerBar = document.getElementById('smart-optimizer-bar');
+      const sortBy = document.getElementById('sort-select').value;
+
+      if (state.products.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#18202C] rounded-2xl p-8 text-center border border-dashed border-slate-300 dark:border-slate-700 space-y-3 transition-colors">
+            <div class="w-14 h-14 rounded-2xl bg-eitaa-light dark:bg-orange-500/15 text-eitaa flex items-center justify-center mx-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">هنوز کالایی اضافه نکرده‌اید</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">از تب «افزودن کالا» یا ویترین «فروشگاه من» کالاها را اضافه کنید تا قیمت‌ها مقایسه شوند.</p>
+            <button type="button" onclick="switchTab('add')" class="bg-eitaa hover:bg-eitaa-dark text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm active:scale-95 transition">
+              افزودن اولین کالا
+            </button>
+          </div>
+        `;
+        summaryBox.classList.add('hidden');
+        optimizerBar.classList.add('hidden');
+        updateAllCalculations();
+        return;
+      }
+
+      summaryBox.classList.remove('hidden');
+      optimizerBar.classList.remove('hidden');
+
+      const sortFn = (a, b) => {
+        if (sortBy === 'total_asc') {
+          return (a.price + a.shipping) - (b.price + b.shipping);
+        }
+        if (sortBy === 'base_asc') {
+          return a.price - b.price;
+        }
+        return b.createdAt - a.createdAt;
+      };
+
+      if (state.compareViewMode === 'flat') {
+        const availableItems = state.products.filter(p => p.stock === 'available');
+        let bestEconomicId = null;
+        if (availableItems.length > 1) {
+          const sortedForBest = [...availableItems].sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping));
+          bestEconomicId = sortedForBest[0].id;
+        }
+        const sortedList = [...state.products].sort(sortFn);
+        container.innerHTML = sortedList.map(item => renderSingleCard(item, item.id === bestEconomicId, false)).join('');
+      } else {
+        const groupsMap = new Map();
+        state.products.forEach(item => {
+          const key = normalizeProductKey(item.name);
+          if (!groupsMap.has(key)) {
+            groupsMap.set(key, {
+              key,
+              title: item.name,
+              items: []
+            });
+          }
+          groupsMap.get(key).items.push(item);
+        });
+
+        const groups = Array.from(groupsMap.values());
+        container.innerHTML = groups.map(group => {
+          const sortedOffers = [...group.items].sort(sortFn);
+          const availableOffers = sortedOffers.filter(o => o.stock === 'available');
+          const cheapestOffer = availableOffers.length > 0
+            ? [...availableOffers].sort((a, b) => (a.price + a.shipping) - (b.price + b.shipping))[0]
+            : null;
+          const minUnitTotal = cheapestOffer ? (cheapestOffer.price + cheapestOffer.shipping) : 0;
+
+          if (sortedOffers.length === 1) {
+            return renderSingleCard(sortedOffers[0], false, true);
+          }
+
+          return `
+            <div class="bg-white dark:bg-[#18202C] rounded-2xl p-3.5 shadow-sm border border-eitaa/40 dark:border-slate-700/90 space-y-2.5 transition-colors">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+                <div>
+                  <span class="bg-eitaa/15 dark:bg-orange-500/20 text-eitaa-dark dark:text-orange-400 text-[10px] font-extrabold px-2 py-0.5 rounded-md">
+                    مقایسه ${formatNumber(sortedOffers.length)} فروشنده
+                  </span>
+                  <h3 class="text-xs font-extrabold text-slate-900 dark:text-white mt-1 leading-snug">${escapeHtml(group.title)}</h3>
+                </div>
+                <button type="button" onclick="addSellerForProduct('${escapeJsString(group.title)}')" class="shrink-0 text-[11px] font-bold text-eitaa dark:text-orange-400 bg-eitaa-light dark:bg-orange-500/15 hover:bg-orange-100 dark:hover:bg-orange-500/25 px-2.5 py-1.5 rounded-xl transition active:scale-95">
+                  + فروشنده جدید
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                ${sortedOffers.map(offer => {
+                  const isCheapestInGroup = cheapestOffer && offer.id === cheapestOffer.id;
+                  const unitPlusShip = offer.price + offer.shipping;
+                  const diffFromCheapest = (!isCheapestInGroup && minUnitTotal > 0 && offer.stock === 'available')
+                    ? Math.max(0, unitPlusShip - minUnitTotal)
+                    : 0;
+                  const lineTotal = (offer.price * offer.qty) + offer.shipping;
+
+                  return `
+                    <div class="rounded-xl p-2.5 border transition-all ${offer.selected ? 'bg-orange-50/70 dark:bg-orange-500/10 border-eitaa/70' : 'bg-slate-50 dark:bg-[#11161F] border-slate-200/80 dark:border-slate-800 opacity-80'}">
+                      <div class="flex items-start justify-between gap-2">
+                        <label class="flex items-start gap-2 cursor-pointer flex-1">
+                          <input type="checkbox" ${offer.selected ? 'checked' : ''} onchange="toggleSelectProduct('${offer.id}')" class="mt-0.5 w-4 h-4 accent-[#F97316] rounded cursor-pointer" />
+                          <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                              <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">🏪 ${escapeHtml(offer.seller)}</span>
+                              ${offer.stock === 'available'
+                                ? '<span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded">موجود</span>'
+                                : '<span class="text-[10px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/70 px-1.5 py-0.5 rounded">ناموجود</span>'
+                              }
+                            </div>
+                            ${offer.note ? `<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(offer.note)}</p>` : ''}
+                          </div>
+                        </label>
+
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                          ${isCheapestInGroup ? `
+                            <span class="bg-emerald-500 dark:bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                              به‌صرفه‌ترین
+                            </span>
+                          ` : ''}
+                          ${diffFromCheapest > 0 ? `
+                            <span class="bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md">
+                              +${formatNumber(diffFromCheapest)} ت گران‌تر
+                            </span>
+                          ` : ''}
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between text-[11px] mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                        <div>
+                          <span class="text-slate-500 dark:text-slate-400">واحد: <strong class="text-slate-700 dark:text-slate-200">${formatNumber(offer.price)}</strong> | ارسال: <strong class="text-slate-700 dark:text-slate-200">${offer.shipping > 0 ? formatNumber(offer.shipping) : 'رایگان'}</strong></span>
+                          <div class="text-xs font-extrabold text-eitaa-dark dark:text-orange-400 mt-0.5">
+                            جمع (${formatNumber(offer.qty)} عدد): ${formatNumber(lineTotal)} تومان
+                          </div>
+                        </div>
+
+                        <div class="flex items-center gap-1">
+                          ${!offer.selected ? `
+                            <button type="button" onclick="selectExclusiveSellerInGroup('${offer.id}')" class="px-2 py-1 rounded-lg bg-orange-500/15 hover:bg-eitaa text-eitaa-dark dark:text-orange-300 hover:text-white text-[10px] font-bold transition">
+                              انتخاب این
+                            </button>
+                          ` : ''}
+                          <div class="flex items-center bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 rounded-lg h-7">
+                            <button type="button" onclick="changeQty('${offer.id}', -1)" class="w-6 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold">-</button>
+                            <span class="px-1.5 text-[11px] font-extrabold text-slate-800 dark:text-white">${formatNumber(offer.qty)}</span>
+                            <button type="button" onclick="changeQty('${offer.id}', 1)" class="w-6 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold">+</button>
+                          </div>
+                          <button type="button" onclick="editProduct('${offer.id}')" title="ویرایش" class="w-7 h-7 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:text-eitaa flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                          </button>
+                          <button type="button" onclick="deleteProduct('${offer.id}')" title="حذف" class="w-7 h-7 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateAllCalculations();
+    }
+
+    function renderSingleCard(item, isBest, showCompareButton = false) {
+      const isAvailable = item.stock === 'available';
+      const lineTotal = (item.price * item.qty) + item.shipping;
+
+      return `
+        <div class="bg-white dark:bg-[#18202C] rounded-2xl p-3.5 shadow-sm border transition-all ${item.selected ? 'border-eitaa/60 dark:border-orange-500/60 ring-1 ring-eitaa/15' : 'border-slate-200/80 dark:border-slate-800 opacity-75'}">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+              <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleSelectProduct('${item.id}')" class="mt-0.5 w-4 h-4 accent-[#F97316] rounded cursor-pointer" />
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.name)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="text-[10px] font-medium text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-[#222C3A] px-2 py-0.5 rounded-md">🏪 ${escapeHtml(item.seller)}</span>
+                  ${isAvailable
+                    ? '<span class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-2 py-0.5 rounded-md">موجود</span>'
+                    : '<span class="text-[10px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/70 px-2 py-0.5 rounded-md">ناموجود</span>'
+                  }
+                  ${item.note ? `<span class="text-[10px] text-slate-500 dark:text-slate-400">• ${escapeHtml(item.note)}</span>` : ''}
+                </div>
+              </div>
+            </label>
+
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              ${isBest ? `
+                <span class="bg-emerald-500 dark:bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-xs">
+                  به‌صرفه‌ترین
+                </span>
+              ` : ''}
+              ${showCompareButton ? `
+                <button type="button" onclick="addSellerForProduct('${escapeJsString(item.name)}')" class="text-[10px] font-bold text-eitaa dark:text-orange-400 bg-eitaa-light dark:bg-orange-500/15 hover:bg-orange-100 dark:hover:bg-orange-500/25 px-2 py-1 rounded-lg transition active:scale-95">
+                  + مقایسه با فروشنده دیگر
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-[#11161F] rounded-xl p-2.5 flex items-center justify-between text-xs mt-2">
+            <div class="space-y-0.5">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                واحد: <strong class="text-slate-700 dark:text-slate-200">${formatNumber(item.price)}</strong> |
+                ارسال: <strong class="text-slate-700 dark:text-slate-200">${item.shipping > 0 ? formatNumber(item.shipping) : 'رایگان'}</strong>
+              </div>
+              <div class="text-xs font-extrabold text-slate-900 dark:text-white">
+                نهایی: <span class="text-eitaa-dark dark:text-orange-400">${formatNumber(lineTotal)} تومان</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 rounded-lg h-8">
+                <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold">-</button>
+                <span class="px-2 text-xs font-extrabold text-slate-800 dark:text-white">${formatNumber(item.qty)}</span>
+                <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-full flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold">+</button>
+              </div>
+
+              <button type="button" onclick="editProduct('${item.id}')" title="ویرایش" class="w-8 h-8 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-eitaa flex items-center justify-center transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </button>
+
+              <button type="button" onclick="deleteProduct('${item.id}')" title="حذف" class="w-8 h-8 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // ماشین‌حساب بودجه و تخفیف
+    // ==========================================
+    function handleBudgetInput(input) {
+      const raw = parseCleanNumber(input.value);
+      input.value = raw > 0 ? raw.toLocaleString('en-US') : '';
+      state.budgetLimit = raw;
+      saveState();
+      updateAllCalculations();
+    }
+
+    function clearBudget() {
+      state.budgetLimit = 0;
+      document.getElementById('budget-limit-input').value = '';
+      saveState();
+      updateAllCalculations();
+      showToast('سقف بودجه حذف شد', 'ℹ️');
+    }
+
+    function updateBudgetUI(grandTotal) {
+      const container = document.getElementById('budget-progress-container');
+      const clearBtn = document.getElementById('clear-budget-btn');
+      const bar = document.getElementById('budget-progress-bar');
+      const statusText = document.getElementById('budget-status-text');
+      const remainingText = document.getElementById('budget-remaining-text');
+
+      if (!state.budgetLimit || state.budgetLimit <= 0) {
+        container.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+
+      const ratio = (grandTotal / state.budgetLimit) * 100;
+      const clampedPercent = Math.min(100, Math.round(ratio));
+      const diff = state.budgetLimit - grandTotal;
+
+      bar.style.width = `${clampedPercent}%`;
+      bar.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-rose-600');
+      statusText.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'text-amber-600', 'dark:text-amber-400', 'text-rose-600', 'dark:text-rose-400');
+
+      if (diff < 0) {
+        bar.classList.add('bg-rose-600');
+        statusText.classList.add('text-rose-600', 'dark:text-rose-400');
+        statusText.textContent = `⚠️ عبور از بودجه (${formatNumber(Math.round(ratio))}٪)`;
+        remainingText.textContent = `اضافه‌خرج: ${formatNumber(Math.abs(diff))} تومان`;
+      } else if (ratio >= 80) {
+        bar.classList.add('bg-amber-500');
+        statusText.classList.add('text-amber-600', 'dark:text-amber-400');
+        statusText.textContent = `نزدیک به سقف بودجه (${formatNumber(clampedPercent)}٪)`;
+        remainingText.textContent = `باقی‌مانده: ${formatNumber(diff)} تومان`;
+      } else {
+        bar.classList.add('bg-emerald-500');
+        statusText.classList.add('text-emerald-600', 'dark:text-emerald-400');
+        statusText.textContent = `${formatNumber(clampedPercent)}٪ از بودجه مصرف شده`;
+        remainingText.textContent = `باقی‌مانده: ${formatNumber(diff)} تومان`;
+      }
+    }
+
+    function handleDiscountInput(input) {
+      const type = document.getElementById('discount-type').value;
+      const raw = parseCleanNumber(input.value);
+      if (type === 'percent') {
+        const clamped = Math.min(100, raw);
+        input.value = clamped > 0 ? clamped : '';
+        state.discount.value = clamped;
+      } else {
+        input.value = raw > 0 ? raw.toLocaleString('en-US') : '';
+        state.discount.value = raw;
+      }
+      state.discount.type = type;
+      saveState();
+      updateAllCalculations();
+    }
+
+    function updateDiscount() {
+      const input = document.getElementById('discount-value');
+      input.value = '';
+      state.discount.type = document.getElementById('discount-type').value;
+      state.discount.value = 0;
+      saveState();
+      updateAllCalculations();
+    }
+
+    function getTotals() {
+      const selectedItems = state.products.filter(p => p.selected);
+      const subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const totalShipping = selectedItems.reduce((sum, item) => sum + item.shipping, 0);
+
+      let discountAmount = 0;
+      if (subtotal > 0 && state.discount.value > 0) {
+        if (state.discount.type === 'percent') {
+          discountAmount = Math.round((subtotal * state.discount.value) / 100);
+        } else {
+          discountAmount = Math.min(subtotal, state.discount.value);
+        }
+      }
+
+      const grandTotal = Math.max(0, subtotal + totalShipping - discountAmount);
+      return {
+        selectedItems,
+        subtotal,
+        totalShipping,
+        discountAmount,
+        grandTotal
+      };
+    }
+
+    function updateAllCalculations() {
+      const { selectedItems, subtotal, totalShipping, discountAmount, grandTotal } = getTotals();
+
+      document.getElementById('header-total').textContent = `${formatNumber(grandTotal)} تومان`;
+
+      const badge = document.getElementById('nav-badge');
+      if (state.products.length > 0) {
+        badge.textContent = formatNumber(state.products.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const historyBadge = document.getElementById('history-badge');
+      if (state.history.length > 0) {
+        historyBadge.textContent = formatNumber(state.history.length);
+        historyBadge.classList.remove('hidden');
+      } else {
+        historyBadge.classList.add('hidden');
+      }
+
+      const shopBadge = document.getElementById('shop-badge');
+      if (state.shop.products.length > 0) {
+        shopBadge.textContent = formatNumber(state.shop.products.length);
+        shopBadge.classList.remove('hidden');
+      } else {
+        shopBadge.classList.add('hidden');
+      }
+
+      document.getElementById('selected-count').textContent = formatNumber(selectedItems.length);
+      document.getElementById('subtotal-amount').textContent = `${formatNumber(subtotal)} تومان`;
+      document.getElementById('shipping-amount').textContent = totalShipping > 0 ? `${formatNumber(totalShipping)} تومان` : 'رایگان';
+
+      const discountRow = document.getElementById('discount-row');
+      if (discountAmount > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('discount-amount').textContent = `${formatNumber(discountAmount)} - تومان`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('grand-total-amount').textContent = `${formatNumber(grandTotal)} تومان`;
+      updateBudgetUI(grandTotal);
+      renderInvoice();
+    }
+
+    // ==========================================
+    // تب ۳: پروفایل تحویل سریع خریدار، فاکتور و تاریخچه
+    // ==========================================
+    function toggleDeliveryProfileAccordion() {
+      state.buyer.profileExpanded = !state.buyer.profileExpanded;
+      saveState();
+      applyDeliveryProfileUI();
+    }
+
+    function applyDeliveryProfileUI() {
+      const body = document.getElementById('delivery-profile-body');
+      const chevron = document.getElementById('profile-chevron');
+      const hint = document.getElementById('profile-summary-hint');
+
+      if (state.buyer.profileExpanded) {
+        body.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+
+      if (state.buyer.name || state.buyer.phone || state.buyer.address) {
+        const parts = [state.buyer.name, state.buyer.phone].filter(Boolean);
+        hint.textContent = parts.length > 0 ? parts.join(' • ') : state.buyer.address;
+      } else {
+        hint.textContent = 'ذخیره دائمی برای جلوگیری از تایپ تکراری';
+      }
+    }
+
+    function toggleIncludeDelivery(checked) {
+      state.buyer.includeInInvoice = checked;
+      saveState();
+      renderInvoice();
+      showToast(checked ? 'مشخصات تحویل در فاکتور درج می‌شود' : 'مشخصات تحویل از فاکتور پنهان شد', '📍');
+    }
+
+    function clearBuyerProfile() {
+      state.buyer.name = '';
+      state.buyer.phone = '';
+      state.buyer.address = '';
+      document.getElementById('buyer-name').value = '';
+      document.getElementById('buyer-phone').value = '';
+      document.getElementById('buyer-address').value = '';
+      saveState();
+      applyDeliveryProfileUI();
+      renderInvoice();
+      showToast('اطلاعات پروفایل تحویل پاک شد', '🗑️');
+    }
+
+    function setInvoiceTemplate(tpl) {
+      state.invoiceTemplate = tpl;
+      saveState();
+      updateInvoiceTemplateToggleUI();
+      renderInvoice();
+    }
+
+    function updateInvoiceTemplateToggleUI() {
+      const detailedBtn = document.getElementById('tpl-detailed-btn');
+      const compactBtn = document.getElementById('tpl-compact-btn');
+      const activeClasses = ['bg-white', 'dark:bg-[#222C3A]', 'text-eitaa-dark', 'dark:text-orange-400', 'shadow-xs'];
+      const inactiveClasses = ['text-slate-500', 'dark:text-slate-400'];
+
+      if (state.invoiceTemplate === 'detailed') {
+        detailedBtn.classList.add(...activeClasses);
+        detailedBtn.classList.remove(...inactiveClasses);
+        compactBtn.classList.remove(...activeClasses);
+        compactBtn.classList.add(...inactiveClasses);
+      } else {
+        compactBtn.classList.add(...activeClasses);
+        compactBtn.classList.remove(...inactiveClasses);
+        detailedBtn.classList.remove(...activeClasses);
+        detailedBtn.classList.add(...inactiveClasses);
+      }
+    }
+
+    function saveBuyerAndRenderInvoice() {
+      state.buyer.name = document.getElementById('buyer-name').value.trim();
+      state.buyer.phone = document.getElementById('buyer-phone').value.trim();
+      state.buyer.address = document.getElementById('buyer-address').value.trim();
+      state.buyer.note = document.getElementById('order-note').value.trim();
+      saveState();
+      applyDeliveryProfileUI();
+      renderInvoice();
+    }
+
+    function buildInvoiceString() {
+      const { selectedItems, subtotal, totalShipping, discountAmount, grandTotal } = getTotals();
+      if (selectedItems.length === 0) return '';
+
+      const today = new Date().toLocaleDateString('fa-IR');
+      const hasDeliveryInfo = state.buyer.includeInInvoice && (state.buyer.name || state.buyer.phone || state.buyer.address);
+      let lines = [];
+
+      if (state.invoiceTemplate === 'compact') {
+        lines.push(`🛒 *سفارش سریع (ایتایار)* — ${today}`);
+        selectedItems.forEach((item, idx) => {
+          lines.push(`${formatNumber(idx + 1)}. ${item.name} (${formatNumber(item.qty)} عدد) ← ${formatNumber(item.price * item.qty)} ت`);
+        });
+        lines.push(`🚚 ارسال: ${totalShipping > 0 ? formatNumber(totalShipping) + ' تومان' : 'رایگان'}`);
+        if (discountAmount > 0) lines.push(`🎁 تخفیف: ${formatNumber(discountAmount)} تومان`);
+        lines.push(`💳 *جمع نهایی: ${formatNumber(grandTotal)} تومان*`);
+
+        if (hasDeliveryInfo) {
+          const buyerParts = [state.buyer.name, state.buyer.phone, state.buyer.address].filter(Boolean);
+          lines.push(`📍 تحویل به: ${buyerParts.join(' | ')}`);
+        }
+        if (state.buyer.note) {
+          lines.push(`📝 یادداشت: ${state.buyer.note}`);
+        }
+        lines.push(`لطفاً جهت پرداخت راهنمایی بفرمایید 🙏`);
+      } else {
+        lines.push(`🧾 *فاکتور سفارش خرید (ایتایار)*`);
+        lines.push(`📅 تاریخ: ${today}`);
+        lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+
+        selectedItems.forEach((item, idx) => {
+          const itemTotal = item.price * item.qty;
+          lines.push(`${formatNumber(idx + 1)}. *${item.name}*`);
+          if (item.seller && item.seller !== 'فروشنده ایتا') {
+            lines.push(`   ▫️ فروشنده: ${item.seller}`);
+          }
+          lines.push(`   ▫️ تعداد: ${formatNumber(item.qty)} عدد × ${formatNumber(item.price)} تومان`);
+          if (item.note) lines.push(`   ▫️ توضیح: ${item.note}`);
+          lines.push(`   ▫️ جمع ردیف: ${formatNumber(itemTotal)} تومان`);
+        });
+
+        lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+        lines.push(`💰 جمع کل اقلام: ${formatNumber(subtotal)} تومان`);
+        lines.push(`🚚 هزینه ارسال: ${totalShipping > 0 ? formatNumber(totalShipping) + ' تومان' : 'رایگان'}`);
+        if (discountAmount > 0) {
+          lines.push(`🎁 تخفیف: ${formatNumber(discountAmount)} تومان`);
+        }
+        lines.push(`✅ *مبلغ نهایی قابل پرداخت: ${formatNumber(grandTotal)} تومان*`);
+
+        if (hasDeliveryInfo) {
+          lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+          lines.push(`📍 *مشخصات تحویل خریدار:*`);
+          if (state.buyer.name) lines.push(`• نام: ${state.buyer.name}`);
+          if (state.buyer.phone) lines.push(`• تماس: ${state.buyer.phone}`);
+          if (state.buyer.address) lines.push(`• آدرس / توضیح: ${state.buyer.address}`);
+        }
+
+        if (state.buyer.note) {
+          lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+          lines.push(`📝 *یادداشت سفارش:* ${state.buyer.note}`);
+        }
+
+        lines.push(`\nلطفاً شماره کارت / لینک پرداخت را جهت نهایی‌سازی ارسال بفرمایید 🙏`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function renderInvoice() {
+      const previewEl = document.getElementById('invoice-preview');
+      const invoiceText = buildInvoiceString();
+
+      if (!invoiceText) {
+        previewEl.textContent = '⚠️ سبد نهایی شما خالی است.\nلطفاً از تب «مقایسه و سبد»، حداقل یک کالا را تیک بزنید تا فاکتور آماده ارسال ساخته شود.';
+        return;
+      }
+
+      previewEl.textContent = invoiceText;
+    }
+
+    function copyInvoiceText() {
+      const invoiceText = buildInvoiceString();
+      if (!invoiceText) {
+        showToast('ابتدا کالایی را در سبد انتخاب کنید', '⚠️');
+        return;
+      }
+      copyTextFallback(invoiceText, 'متن فاکتور کپی شد! آماده ارسال در چت ایتا');
+    }
+
+    function saveCurrentInvoiceToHistory() {
+      const { selectedItems, grandTotal } = getTotals();
+      const invoiceText = buildInvoiceString();
+
+      if (selectedItems.length === 0 || !invoiceText) {
+        showToast('سبد خرید خالی است؛ فاکتوری برای ثبت وجود ندارد', '⚠️');
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('fa-IR');
+      const timeStr = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+
+      const record = {
+        id: 'inv_' + Date.now(),
+        date: `${dateStr} - ساعت ${timeStr}`,
+        itemsCount: selectedItems.reduce((sum, i) => sum + i.qty, 0),
+        titlesSummary: selectedItems.map(i => i.name).join('، '),
+        grandTotal,
+        text: invoiceText
+      };
+
+      state.history.unshift(record);
+      if (state.history.length > 30) state.history = state.history.slice(0, 30);
+
+      saveState();
+      updateAllCalculations();
+      renderInvoiceHistory();
+      showToast('فاکتور در تاریخچه ثبت شد', '🗂️');
+    }
+
+    function renderInvoiceHistory() {
+      const container = document.getElementById('invoice-history-list');
+      const clearAllBtn = document.getElementById('clear-history-btn');
+
+      if (!state.history || state.history.length === 0) {
+        clearAllBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-5 px-3 rounded-xl bg-slate-50 dark:bg-[#11161F] border border-dashed border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400">هنوز فاکتوری در تاریخچه ذخیره نکرده‌اید.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearAllBtn.classList.remove('hidden');
+
+      container.innerHTML = state.history.map(item => `
+        <div class="rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200/80 dark:border-slate-800 p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-medium text-slate-400">${escapeHtml(item.date)}</div>
+              <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate mt-0.5">${escapeHtml(item.titlesSummary)}</h4>
+            </div>
+            <span class="shrink-0 bg-eitaa-light dark:bg-orange-500/15 text-eitaa-dark dark:text-orange-400 text-[11px] font-extrabold px-2 py-0.5 rounded-lg">
+              ${formatNumber(item.grandTotal)} تومان
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/60 dark:border-slate-800">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">تعداد کل: <strong>${formatNumber(item.itemsCount)}</strong> عدد</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyHistoryInvoice('${item.id}')" class="bg-white dark:bg-[#18202C] hover:bg-eitaa hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg transition active:scale-95">
+                کپی مجدد
+              </button>
+              <button type="button" onclick="deleteHistoryItem('${item.id}')" title="حذف" class="w-7 h-7 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyHistoryInvoice(id) {
+      const found = state.history.find(h => h.id === id);
+      if (!found) return;
+      copyTextFallback(found.text, 'فاکتور قدیمی دوباره کپی شد!');
+    }
+
+    function deleteHistoryItem(id) {
+      state.history = state.history.filter(h => h.id !== id);
+      saveState();
+      updateAllCalculations();
+      renderInvoiceHistory();
+      showToast('مورد از تاریخچه حذف شد', '🗑️');
+    }
+
+    function clearAllHistory() {
+      state.history = [];
+      saveState();
+      updateAllCalculations();
+      renderInvoiceHistory();
+      showToast('تاریخچه فاکتورها پاک شد', '✨');
+    }
+
+    // ==========================================
+    // تب ۴ (جدید): حالت فروشگاه کوچک من (ویژه ادمین کانال‌ها)
+    // ==========================================
+    function saveShopSettings() {
+      state.shop.name = document.getElementById('shop-name-input').value.trim();
+      state.shop.paymentInfo = document.getElementById('shop-payment-info').value.trim();
+      saveState();
+    }
+
+    function fillSampleShopProducts() {
+      if (!state.shop.name) {
+        state.shop.name = 'فروشگاه دیجیتال آوا (@Ava_Digital)';
+        document.getElementById('shop-name-input').value = state.shop.name;
+      }
+      if (!state.shop.paymentInfo) {
+        state.shop.paymentInfo = 'واریز کارت به کارت یا ارسال رسید در پی‌وی ادمین | ارسال روزانه با پست پیشتاز';
+        document.getElementById('shop-payment-info').value = state.shop.paymentInfo;
+      }
+
+      const samples = [
+        { id: 'sp_' + Date.now() + '_1', name: 'هندزفری بلوتوثی مدل Pro', price: 820000, shipping: 45000, stock: 'available' },
+        { id: 'sp_' + Date.now() + '_2', name: 'پاوربانک ۲۰۰۰۰ میلی‌آمپر فست‌شارژ', price: 1350000, shipping: 0, stock: 'available' },
+        { id: 'sp_' + Date.now() + '_3', name: 'کابل شارژ تایپ‌سی کنفی ۲ متری', price: 185000, shipping: 35000, stock: 'unavailable' }
+      ];
+
+      state.shop.products = [...samples, ...state.shop.products];
+      saveState();
+      updateAllCalculations();
+      renderShopProducts();
+      showToast('۳ محصول نمونه به فروشگاه اضافه شد', '🏪');
+    }
+
+    function handleSaveShopProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('shop-edit-id').value;
+      const name = document.getElementById('shop-prod-name').value.trim();
+      const price = parseCleanNumber(document.getElementById('shop-prod-price').value);
+      const shipping = parseCleanNumber(document.getElementById('shop-prod-shipping').value);
+      const stock = document.getElementById('shop-prod-stock').value;
+
+      if (!name || price <= 0) {
+        showToast('لطفاً نام محصول و قیمت معتبر وارد کنید', '⚠️');
+        return;
+      }
+
+      if (editId) {
+        const idx = state.shop.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          state.shop.products[idx] = { ...state.shop.products[idx], name, price, shipping, stock };
+          showToast('محصول فروشگاه ویرایش شد', '✅');
+        }
+      } else {
+        state.shop.products.unshift({
+          id: 'sp_' + Date.now(),
+          name,
+          price,
+          shipping,
+          stock
+        });
+        showToast('محصول به ویترین فروشگاه اضافه شد', '🏪');
+      }
+
+      saveState();
+      resetShopProductForm();
+      updateAllCalculations();
+      renderShopProducts();
+    }
+
+    function editShopProduct(id) {
+      const item = state.shop.products.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('shop-edit-id').value = item.id;
+      document.getElementById('shop-prod-name').value = item.name;
+      document.getElementById('shop-prod-price').value = item.price.toLocaleString('en-US');
+      document.getElementById('shop-prod-shipping').value = item.shipping > 0 ? item.shipping.toLocaleString('en-US') : '';
+      document.getElementById('shop-prod-stock').value = item.stock;
+
+      document.getElementById('shop-form-title').textContent = '✏️ ویرایش محصول فروشگاه';
+      document.getElementById('shop-submit-btn').innerHTML = `<span>به‌روزرسانی محصول</span>`;
+      document.getElementById('cancel-shop-edit-btn').classList.remove('hidden');
+    }
+
+    function resetShopProductForm() {
+      document.getElementById('shop-product-form').reset();
+      document.getElementById('shop-edit-id').value = '';
+      document.getElementById('shop-form-title').textContent = '➕ افزودن محصول به ویترین فروشگاه';
+      document.getElementById('shop-submit-btn').innerHTML = `<span>ذخیره محصول در فروشگاه</span>`;
+      document.getElementById('cancel-shop-edit-btn').classList.add('hidden');
+    }
+
+    function deleteShopProduct(id) {
+      state.shop.products = state.shop.products.filter(p => p.id !== id);
+      saveState();
+      updateAllCalculations();
+      renderShopProducts();
+      showToast('محصول از ویترین حذف شد', '🗑️');
+    }
+
+    function transferShopProductToCart(id) {
+      const shopItem = state.shop.products.find(p => p.id === id);
+      if (!shopItem) return;
+
+      const sellerLabel = state.shop.name || 'فروشگاه من';
+      state.products.unshift({
+        id: 'prod_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: shopItem.name,
+        price: shopItem.price,
+        shipping: shopItem.shipping,
+        seller: sellerLabel,
+        qty: 1,
+        stock: shopItem.stock,
+        note: 'از ویترین فروشگاه',
+        selected: shopItem.stock === 'available',
+        createdAt: Date.now()
+      });
+
+      saveState();
+      updateAllCalculations();
+      showToast(`«${shopItem.name}» به سبد خرید منتقل شد`, '🛒');
+    }
+
+    function transferAllAvailableShopItemsToCart() {
+      const availableItems = state.shop.products.filter(p => p.stock === 'available');
+      if (availableItems.length === 0) {
+        showToast('محصول موجودی در فروشگاه نیست', '⚠️');
+        return;
+      }
+
+      const sellerLabel = state.shop.name || 'فروشگاه من';
+      availableItems.forEach((shopItem, i) => {
+        state.products.unshift({
+          id: 'prod_' + (Date.now() + i),
+          name: shopItem.name,
+          price: shopItem.price,
+          shipping: shopItem.shipping,
+          seller: sellerLabel,
+          qty: 1,
+          stock: 'available',
+          note: 'از ویترین فروشگاه',
+          selected: true,
+          createdAt: Date.now() + i
+        });
+      });
+
+      saveState();
+      updateAllCalculations();
+      switchTab('compare');
+      showToast(`${formatNumber(availableItems.length)} محصول به سبد خرید منتقل شد`, '🛒');
+    }
+
+    function renderShopProducts() {
+      const container = document.getElementById('shop-products-list');
+      const countEl = document.getElementById('shop-items-count');
+      const broadcastSec = document.getElementById('shop-broadcast-section');
+      const transferAllBtn = document.getElementById('transfer-all-shop-btn');
+
+      countEl.textContent = formatNumber(state.shop.products.length);
+
+      if (state.shop.products.length === 0) {
+        broadcastSec.classList.add('hidden');
+        transferAllBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-6 px-3 rounded-xl bg-slate-50 dark:bg-[#11161F] border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">هنوز محصولی در ویترین فروشگاه ثبت نشده است</p>
+            <p class="text-[11px] text-slate-400">محصولات کانال خود را اضافه کنید تا هم لیست آماده انتشار در ایتا بسازید و هم مستقیم به سبد خرید منتقل کنید.</p>
+          </div>
+        `;
+        return;
+      }
+
+      broadcastSec.classList.remove('hidden');
+      if (state.shop.products.some(p => p.stock === 'available')) {
+        transferAllBtn.classList.remove('hidden');
+      } else {
+        transferAllBtn.classList.add('hidden');
+      }
+
+      container.innerHTML = state.shop.products.map(item => `
+        <div class="rounded-xl bg-slate-50 dark:bg-[#11161F] border border-slate-200/80 dark:border-slate-800 p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${escapeHtml(item.name)}</h4>
+                ${item.stock === 'available'
+                  ? '<span class="text-[9px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-1.5 py-0.5 rounded">موجود</span>'
+                  : '<span class="text-[9px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/70 px-1.5 py-0.5 rounded">ناموجود</span>'
+                }
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                قیمت: <strong class="text-eitaa-dark dark:text-orange-400">${formatNumber(item.price)} تومان</strong>
+                <span class="mx-1">|</span>
+                ارسال: <strong>${item.shipping > 0 ? formatNumber(item.shipping) + ' ت' : 'رایگان'}</strong>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editShopProduct('${item.id}')" title="ویرایش" class="w-7 h-7 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:text-eitaa flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </button>
+              <button type="button" onclick="deleteShopProduct('${item.id}')" title="حذف" class="w-7 h-7 rounded-lg bg-white dark:bg-[#18202C] border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-600 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1.5 border-t border-slate-200/60 dark:border-slate-800 flex justify-end">
+            <button type="button" onclick="transferShopProductToCart('${item.id}')" class="bg-white dark:bg-[#18202C] hover:bg-eitaa hover:text-white text-eitaa-dark dark:text-orange-400 border border-eitaa-border dark:border-orange-500/40 text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition active:scale-95">
+              <span>+ انتقال به سبد خرید مشتری</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function generateAndCopyShopCatalog() {
+      if (state.shop.products.length === 0) {
+        showToast('ابتدا محصولی به فروشگاه اضافه کنید', '⚠️');
+        return;
+      }
+
+      const shopTitle = state.shop.name || 'فروشگاه ما در ایتا';
+      const today = new Date().toLocaleDateString('fa-IR');
+      let lines = [
+        `🛍️ *لیست محصولات و قیمت‌های به‌روز ${shopTitle}*`,
+        `📅 تاریخ به‌روزرسانی: ${today}`,
+        `➖➖➖➖➖➖➖➖➖➖`
+      ];
+
+      state.shop.products.forEach((item, idx) => {
+        const statusIcon = item.stock === 'available' ? '✅ موجود' : '❌ ناموجود';
+        const shipText = item.shipping > 0 ? `ارسال: ${formatNumber(item.shipping)} تومان` : 'ارسال رایگان 🎁';
+        lines.push(`${formatNumber(idx + 1)}. *${item.name}*`);
+        lines.push(`   💰 قیمت: ${formatNumber(item.price)} تومان | ${shipText}`);
+        lines.push(`   📦 وضعیت: ${statusIcon}`);
+      });
+
+      lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+      if (state.shop.paymentInfo) {
+        lines.push(`💳 *نحوه پرداخت و ثبت سفارش:*`);
+        lines.push(state.shop.paymentInfo);
+        lines.push(`➖➖➖➖➖➖➖➖➖➖`);
+      }
+      lines.push(`📩 برای ثبت سفارش، نام محصول و تعداد را ارسال بفرمایید 🌹`);
+
+      const catalogText = lines.join('\n');
+      const previewWrap = document.getElementById('shop-catalog-preview-wrap');
+      const previewBox = document.getElementById('shop-catalog-preview');
+      previewBox.textContent = catalogText;
+      previewWrap.classList.remove('hidden');
+
+      copyTextFallback(catalogText, 'لیست محصولات فروشگاه ساخته و کپی شد! آماده انتشار در کانال');
+    }
+
+    // ==========================================
+    // مودال تایید پاک کردن سبد و توابع ایمن‌سازی متن
+    // ==========================================
+    function requestClearCart() {
+      if (state.products.length === 0) {
+        showToast('سبد خرید هم‌اکنون خالی است', 'ℹ️');
+        return;
+      }
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmClearCart() {
+      state.products = [];
+      state.discount = { type: 'percent', value: 0 };
+      document.getElementById('discount-value').value = '';
+      saveState();
+      closeConfirmModal();
+      renderProducts();
+      showToast('سبد خرید پاک شد و آماده سفارش جدید است', '✨');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function escapeJsString(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // ==========================================
+    // مقداردهی اولیه هنگام بارگذاری صفحه
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initWelcomeCard();
+      loadState();
+
+      if (state.budgetLimit > 0) {
+        document.getElementById('budget-limit-input').value = state.budgetLimit.toLocaleString('en-US');
+      }
+
+      document.getElementById('discount-type').value = state.discount.type || 'percent';
+      if (state.discount.value > 0) {
+        document.getElementById('discount-value').value = state.discount.type === 'percent'
+          ? state.discount.value
+          : state.discount.value.toLocaleString('en-US');
+      }
+
+      document.getElementById('buyer-name').value = state.buyer.name || '';
+      document.getElementById('buyer-phone').value = state.buyer.phone || '';
+      document.getElementById('buyer-address').value = state.buyer.address || '';
+      document.getElementById('order-note').value = state.buyer.note || '';
+      document.getElementById('include-delivery-toggle').checked = state.buyer.includeInInvoice;
+
+      document.getElementById('shop-name-input').value = state.shop.name || '';
+      document.getElementById('shop-payment-info').value = state.shop.paymentInfo || '';
+
+      applyDeliveryProfileUI();
+      updateCompareViewToggleUI();
+      updateInvoiceTemplateToggleUI();
+      renderProducts();
+      renderInvoiceHistory();
+      renderShopProducts();
+      updateAllCalculations();
+    });
+  </script>
+</body>
+</html>
